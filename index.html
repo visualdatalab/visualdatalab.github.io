@@ -4,22 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual Data Lab · Charts that make the point</title>
-<meta name="description" content="See how a data scientist makes a chart easier to read. Two 25-second examples show when online sales took the lead and how a cropped axis exaggerates a gap.">
+<meta name="description" content="Watch a 54-second tour of Visual Data Lab Studio. Compare trends, review an existing chart and trace a plotted value back to the source data.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Fraunces_400Regular_Italic.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="watch.js" defer></script>
+<link rel="stylesheet" href="style.css?v=studio54">
+<script src="watch.js?v=studio54" defer></script>
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <div class="brand"><img alt="" src="mark.svg" width="36" height="36">Visual Data Lab</div>
-    <nav aria-label="Main">
-      <button id="about" aria-haspopup="dialog">Our approach</button>
-      <button class="both" id="both" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>Play both</button>
-    </nav>
+    <button id="about" aria-haspopup="dialog">Our approach <span aria-hidden="true">↗</span></button>
   </div>
 </header>
 <main class="wrap">
@@ -27,47 +24,43 @@
     <h1>Charts that <em>make the point.</em></h1>
     <p>Start with a spreadsheet or an existing chart. Visual Data Lab helps you decide what to compare, what to label and what to leave out.</p>
   </section>
-  <section class="films" aria-label="Two short chart demonstrations">
-    <article>
-      <a class="poster" href="media/turning-point.mp4" data-clip="0" aria-label="Play Finding the turning point, 25 seconds" aria-haspopup="dialog">
-        <img width="1600" height="900" src="media/turning-point.png" alt="The blue online sales line crosses the store sales line in July.">
-        <span class="control"><span class="play"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg></span>Play video</span>
-        <span class="time">0:25</span>
-      </a>
-      <h2>Finding the turning point</h2>
-      <p>When did online sales overtake stores? Follow two lines from the first crossover to the year-end gap.</p>
-    </article>
-    <article>
-      <a class="poster" href="media/honest-scale.mp4" data-clip="1" aria-label="Play How a scale can mislead, 25 seconds" aria-haspopup="dialog">
-        <img width="1600" height="900" src="media/honest-scale.png" alt="Regional sales on a zero baseline. East leads with 94 units, compared with 73 for South.">
-        <span class="control"><span class="play"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg></span>Play video</span>
-        <span class="time">0:25</span>
-      </a>
-      <h2>How a scale can mislead</h2>
-      <p>A bar looks more than twice as tall as its neighbour. Start the scale at zero and the same numbers tell a different story.</p>
-    </article>
-  </section>
+  <a class="poster" href="Visual_Data_Lab_Studio.mp4" aria-label="Watch the Studio tour, 54 seconds" aria-haspopup="dialog" data-play>
+    <img width="968" height="566" src="studio-cover.webp" fetchpriority="high" alt="Online sales overtake store sales in July and finish the year $42,000 ahead.">
+    <span class="rail">
+      <span class="play"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg></span>
+      Watch the Studio tour <span class="time">0:54</span>
+    </span>
+  </a>
 </main>
-<footer class="wrap"><span>Visual Data Lab</span><span>Both examples use synthetic data.</span></footer>
+<footer class="wrap"><span>Visual Data Lab</span><a href="mailto:visualdatalab@outlook.com">visualdatalab@outlook.com</a></footer>
 <dialog id="viewer" aria-labelledby="film-title">
-  <div class="dialog-top"><h2 id="film-title"></h2><button class="close" aria-label="Close video" autofocus>×</button></div>
-  <video id="player" controls playsinline preload="none" muted aria-labelledby="film-title" aria-describedby="explanation"></video>
+  <div class="dialog-top"><h2 id="film-title">Visual Data Lab Studio</h2><button class="close" aria-label="Close video" autofocus>×</button></div>
+  <video id="player" src="Visual_Data_Lab_Studio.mp4" controls playsinline preload="none" aria-labelledby="film-title" aria-describedby="explanation">
+    <a href="Visual_Data_Lab_Studio.mp4">Open the Studio tour</a>
+  </video>
   <div class="tray">
-   <p id="explanation"></p>
-   <div class="links"><a class="data" id="data" download>Download data (CSV)</a>
-   <button class="other" id="other"></button></div>
+    <p id="explanation">A silent tour with on-screen text. The sales and demand examples use synthetic data.</p>
+    <details>
+      <summary>Read the tour</summary>
+      <p>Sign in to Studio. In the sales chart, online sales first pass store sales in July. In December, online sales reach $156,000 and store sales reach $114,000. Direct labels show the $42,000 gap.</p>
+      <p>The sign-in page shows when the server allows only local models. In Models, select and test an installed Ollama model.</p>
+      <p>Upload a chart to review it. In the USAFacts example, try matching the last value on each line to its age group. Check the recognised text against the original, then ask a local vision model for an interpretation.</p>
+      <p>Open an editable example. Three charts use the same scale to compare product demand. Product C finishes December 2025 at 1,020 units. Its January 2023 value of 887 units matches row 3 of the source file.</p>
+      <p>Export the chart, include supporting figures in an evidence brief or save the recipe for another dataset.</p>
+    </details>
+    <a class="download" href="Visual_Data_Lab_Studio.mp4" download>Download MP4</a>
   </div>
 </dialog>
 <dialog id="philosophy" aria-labelledby="approach-title">
- <div class="dialog-top"><h2 id="approach-title">Our approach</h2><button class="close" aria-label="Close" autofocus>×</button></div>
- <div class="essay">
-   <h3>What should the reader see first?</h3>
-   <p>That question guides every chart in Visual Data Lab. We study examples that work and ones that mislead, then apply the same checks a data scientist would make before sharing a result.</p>
-   <p><strong>Choose the comparison.</strong> Use a line to follow a trend, or bars to compare amounts from a common baseline.</p>
-   <p><strong>Check the numbers.</strong> Confirm the units, dates and denominators. A missing value and a zero mean different things.</p>
-   <p><strong>Guide the eye.</strong> Label the important values directly. Use colour for emphasis and a headline that states the finding.</p>
-   <button class="both" id="study">Watch the examples</button>
- </div>
+  <div class="dialog-top"><h2 id="approach-title">Our approach</h2><button class="close" aria-label="Close" autofocus>×</button></div>
+  <div class="essay">
+    <h3>What should the reader see first?</h3>
+    <p>That question guides every chart in Visual Data Lab. We study examples that work and ones that mislead, then apply the same checks a data scientist would make before sharing a result.</p>
+    <p><strong>Choose the comparison.</strong> Use a line to follow a trend, or bars to compare amounts from a common baseline.</p>
+    <p><strong>Check the numbers.</strong> Confirm the units, dates and denominators. A missing value and a zero mean different things.</p>
+    <p><strong>Guide the eye.</strong> Label the important values directly. Use colour for emphasis and a headline that states the finding.</p>
+    <a class="cta" href="Visual_Data_Lab_Studio.mp4" data-play>Watch the Studio tour</a>
+  </div>
 </dialog>
 </body>
 </html>
